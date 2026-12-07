@@ -50,4 +50,7 @@ When your fixes change the UI, save an after screenshot of each as a PNG in
 /tmp/evidence/. Check the PR's own after state in the browser too; its before
 is already in the PR body. Reference each screenshot in the verdict by its
 absolute path, e.g. `![after](/tmp/evidence/after.png)`. The workflow uploads
-them.
+them. Stop any background process you started (such as `npm run dev` or
+headless Chrome) before finishing.
+
+End your final message with `<promise>COMPLETE</promise>`.

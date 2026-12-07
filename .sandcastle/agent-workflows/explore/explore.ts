@@ -17,3 +17,7 @@ const result = await runWithExtraction({
 });
 
 writeJson("plan.json", result.output);
+
+// A background server started by the agent (e.g. `npm run dev`) can keep
+// noSandbox's stdout pipe referenced in Node's event loop after force-complete.
+process.exit(0);

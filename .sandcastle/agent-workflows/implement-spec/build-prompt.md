@@ -25,6 +25,8 @@ Read CODING_STANDARDS.md.
 - Leave `.github/` untouched.
 - When the change shows in the UI, save a before and an after screenshot as
   PNGs in /tmp/evidence/.
+- Stop any background process you started (such as `npm run dev` or headless
+  Chrome) before finishing.
 
 **Leave `purchases.created_at` and `courses.instructor_id` unindexed**, on
 purpose. If your ticket's report is slow, say so in your summary and leave it
@@ -34,3 +36,5 @@ Write your summary to /tmp/pr-body.md: what the ticket asked for, what you
 built, what you deliberately left out. In its Evidence section, reference each
 screenshot by its absolute path, e.g. `![after](/tmp/evidence/after.png)`. The
 workflow uploads them.
+
+End your final message with `<promise>COMPLETE</promise>`.
