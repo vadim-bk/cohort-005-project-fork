@@ -1,7 +1,11 @@
 import * as path from "node:path";
 import * as sandcastle from "@ai-hero/sandcastle";
 import { noSandbox } from "@ai-hero/sandcastle/sandboxes/no-sandbox";
-import { cursorAgent } from "../shared/common";
+import {
+  COMPLETION_SIGNAL,
+  COMPLETION_TIMEOUT_SECONDS,
+  cursorAgent,
+} from "../shared/common";
 
 // The agent edits files and commits them itself, so the repo's pre-commit
 // hook runs on its work and it has to fix whatever the hook rejects. It does
@@ -13,4 +17,10 @@ await sandcastle.run({
   sandbox: noSandbox(),
   logging: { type: "stdout" },
   promptFile: path.join(import.meta.dirname, "prompt.md"),
+  completionSignal: COMPLETION_SIGNAL,
+  completionTimeoutSeconds: COMPLETION_TIMEOUT_SECONDS,
 });
+
+// A background server started by the agent (e.g. `npm run dev`) can keep
+// noSandbox's stdout pipe referenced in Node's event loop after force-complete.
+process.exit(0);

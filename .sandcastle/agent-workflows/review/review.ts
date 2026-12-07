@@ -48,3 +48,7 @@ writeJson("review-comments.json", {
   body: "The findings this review left for you, on their lines. The verdict is in its own comment.",
   comments: comments.map((comment) => ({ ...comment, side: "RIGHT" })),
 });
+
+// A background server started by the agent (e.g. `npm run dev`) can keep
+// noSandbox's stdout pipe referenced in Node's event loop after force-complete.
+process.exit(0);
