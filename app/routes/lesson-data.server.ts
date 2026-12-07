@@ -488,8 +488,6 @@ export function getBestAttempt(userId: number, quizId: number) {
     .get();
 }
 
-export { computeResult } from "./lesson-quiz.server";
-
 /**
  * Renders every comment body to sanitised HTML, preserving the reply nesting.
  * Comments are untrusted input, so this must be renderComment — never

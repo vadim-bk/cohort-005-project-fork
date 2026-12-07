@@ -20,10 +20,10 @@ import {
   coursePermissions,
   type DenialReason,
 } from "~/modules/permissions/course-permissions.server";
+import { computeResult } from "./lesson-quiz.server";
 import {
   INTENT_CAPABILITY,
   calculateWatchProgress,
-  computeResult,
   createCommentSchema,
   deleteCommentSchema,
   editCommentSchema,
