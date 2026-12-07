@@ -22,7 +22,7 @@ export const writeJson = (filename: string, value: unknown): void => {
 };
 
 export const cursorAgent = () =>
-  sandcastle.cursor("claude-opus-5-5", {
+  sandcastle.cursor("grok-4.7", {
     env: {
       CURSOR_API_KEY: required("CURSOR_API_KEY"),
     },
