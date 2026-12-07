@@ -9,17 +9,17 @@ export type NoteDraft = {
   counter: string;
 };
 
-export function noteDraft(body: string, limit = MAX_NOTE_LENGTH): NoteDraft {
+export function noteDraft(body: string): NoteDraft {
   const length = body.length;
   const blank = body.trim().length === 0;
-  const overLimit = length > limit;
+  const overLimit = length > MAX_NOTE_LENGTH;
 
   return {
     length,
-    limit,
+    limit: MAX_NOTE_LENGTH,
     overLimit,
     blank,
     canSave: !blank && !overLimit,
-    counter: `${length.toLocaleString("en")} / ${limit.toLocaleString("en")}`,
+    counter: `${length.toLocaleString("en")} / ${MAX_NOTE_LENGTH.toLocaleString("en")}`,
   };
 }

@@ -23,15 +23,13 @@ describe("noteDraft", () => {
   });
 
   it("lets a student save a note inside the limit", () => {
-    const body = "  Rewatch the narrowing example  ";
-    const draft = noteDraft(body);
+    const draft = noteDraft("  Rewatch the narrowing example  ");
 
     expect(draft.blank).toBe(false);
-    expect(draft.length).toBe(body.length);
-    expect(draft.length).toBeGreaterThan(body.trim().length);
+    expect(draft.length).toBe(33);
     expect(draft.overLimit).toBe(false);
     expect(draft.canSave).toBe(true);
-    expect(draft.counter).toBe(`${body.length} / 2,000`);
+    expect(draft.counter).toBe("33 / 2,000");
   });
 
   it("accepts a note that is exactly at the limit", () => {
@@ -51,15 +49,5 @@ describe("noteDraft", () => {
     expect(draft.blank).toBe(false);
     expect(draft.canSave).toBe(false);
     expect(draft.counter).toBe("2,001 / 2,000");
-  });
-
-  it("uses the limit it was given", () => {
-    const draft = noteDraft("abcd", 3);
-
-    expect(draft.limit).toBe(3);
-    expect(draft.length).toBe(4);
-    expect(draft.overLimit).toBe(true);
-    expect(draft.canSave).toBe(false);
-    expect(draft.counter).toBe("4 / 3");
   });
 });
