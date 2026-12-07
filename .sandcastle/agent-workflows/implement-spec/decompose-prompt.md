@@ -26,6 +26,8 @@ in a ticket body as a known characteristic.
 When a ticket changes something in the UI, save a screenshot of it as it is
 now, as /tmp/evidence/<position>-<name>.png. Reference it in that ticket's body
 by its absolute path, e.g. `![now](/tmp/evidence/3-notes.png)`. The workflow
-uploads them.
+uploads them. Stop any background process you started (such as `npm run dev` or
+headless Chrome) before finishing.
 
-You will be asked for the queue as structured output.
+You will be asked for the queue as structured output. End your final message
+with `<promise>COMPLETE</promise>`.

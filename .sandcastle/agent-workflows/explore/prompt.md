@@ -27,4 +27,4 @@ Include filenames, and lines of code. Remember that the agent that implements wi
      - last, the open questions a human has to settle. An empty list is a claim, and usually a wrong one.
    - When an issue shows in the UI, save a screenshot of it as /tmp/evidence/<issue-number>-<name>.png. Reference it in that issue's comment by its absolute path, e.g. `![now](/tmp/evidence/12-now.png)`. The workflow uploads them.
 
-You and every subagent are read-only, apart from /tmp/evidence/. The plan is your only output, and you will be asked for it as structured output. The workflow checks it, posts every comment and closes every duplicate.
+You and every subagent are read-only, apart from /tmp/evidence/. Stop any background process you started (such as `npm run dev` or headless Chrome) before finishing. The plan is your only output, and you will be asked for it as structured output. The workflow checks it, posts every comment and closes every duplicate. End your final message with `<promise>COMPLETE</promise>`.

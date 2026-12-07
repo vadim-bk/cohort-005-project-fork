@@ -7,6 +7,7 @@ import {
   type RunOptions,
   type RunResult,
 } from "@ai-hero/sandcastle";
+import { COMPLETION_SIGNAL, COMPLETION_TIMEOUT_SECONDS } from "./common";
 
 export type RunWithExtractionOptions<T> = Omit<RunOptions, "output"> & {
   readonly output: OutputObjectDefinition<T>;
@@ -38,13 +39,19 @@ export async function runWithExtraction<T>(
   // they emit the structured output at the end of the work itself.
   if (!produceOptions.agent.sessionStorage) {
     return run({
+      completionSignal: `</${output.tag}>`,
+      completionTimeoutSeconds: COMPLETION_TIMEOUT_SECONDS,
       ...produceOptions,
       ...appendToPrompt(produceOptions, extractionPrompt),
       output: { ...output, maxRetries: 0 },
     });
   }
 
-  const produce = await run(produceOptions);
+  const produce = await run({
+    completionSignal: COMPLETION_SIGNAL,
+    completionTimeoutSeconds: COMPLETION_TIMEOUT_SECONDS,
+    ...produceOptions,
+  });
   const sessionId = produce.iterations.at(-1)?.sessionId;
 
   if (!sessionId) {
@@ -64,6 +71,8 @@ export async function runWithExtraction<T>(
     promptFile: undefined,
     prompt: extractionPrompt,
     resumeSession: sessionId,
+    completionSignal: `</${output.tag}>`,
+    completionTimeoutSeconds: COMPLETION_TIMEOUT_SECONDS,
     output: extractionOutput,
   });
 

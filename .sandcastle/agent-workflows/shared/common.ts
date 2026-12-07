@@ -21,6 +21,9 @@ export const writeJson = (filename: string, value: unknown): void => {
   );
 };
 
+export const COMPLETION_SIGNAL = "<promise>COMPLETE</promise>";
+export const COMPLETION_TIMEOUT_SECONDS = 15;
+
 export const cursorAgent = () =>
   sandcastle.cursor("grok-4.7", {
     env: {
