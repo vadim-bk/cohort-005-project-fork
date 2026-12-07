@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { RenderedComment } from "~/components/comment-thread";
 import { db } from "~/db";
@@ -354,11 +354,11 @@ function toThreadComment(row: ThreadRow, instructorId: number): ThreadComment {
   };
 }
 
-export function getLessonThread(lessonId: number): ThreadComment[] {
-  const course = getCourseForLesson(lessonId);
-  if (!course) return [];
+// A lesson discussion keeps growing after the course is published.
+const LESSON_THREAD_PAGE_SIZE = 100;
 
-  const rows = db
+function threadQuery() {
+  return db
     .select({
       id: comments.id,
       body: comments.body,
@@ -372,12 +372,37 @@ export function getLessonThread(lessonId: number): ThreadComment[] {
       authorRole: users.role,
     })
     .from(comments)
-    .innerJoin(users, eq(comments.userId, users.id))
-    .where(eq(comments.lessonId, lessonId))
-    .orderBy(asc(comments.createdAt), asc(comments.id))
+    .innerJoin(users, eq(comments.userId, users.id));
+}
+
+export function getLessonThread(lessonId: number): ThreadComment[] {
+  const course = getCourseForLesson(lessonId);
+  if (!course) return [];
+
+  const topRows = threadQuery()
+    .where(and(eq(comments.lessonId, lessonId), isNull(comments.parentId)))
+    .orderBy(desc(comments.createdAt), desc(comments.id))
+    .limit(LESSON_THREAD_PAGE_SIZE)
     .all();
 
-  return nestThread(rows, course.instructorId);
+  const topIds = topRows.map((row) => row.id);
+  const replyRows =
+    topIds.length === 0
+      ? []
+      : threadQuery()
+          .where(
+            and(
+              eq(comments.lessonId, lessonId),
+              inArray(comments.parentId, topIds)
+            )
+          )
+          .orderBy(asc(comments.createdAt), asc(comments.id))
+          .all();
+
+  return nestThread(
+    [...topRows].reverse().concat(replyRows),
+    course.instructorId
+  );
 }
 
 function nestThread(rows: ThreadRow[], instructorId: number): ThreadComment[] {
