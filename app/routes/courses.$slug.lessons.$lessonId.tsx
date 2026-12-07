@@ -424,10 +424,6 @@ export async function action({ params, request }: Route.ActionArgs) {
     }
 
     const result = computeResult(currentUserId, quizId, selectedAnswers);
-    if (!result) {
-      throw data("Failed to score quiz", { status: 500 });
-    }
-
     return { quizResult: result };
   }
 
