@@ -1,0 +1,35 @@
+name: Cursor smoke
+
+# One run on this branch to prove the CLI starts with CURSOR_API_KEY.
+# It does not check out the repo, commit, or push.
+on:
+  push:
+    branches:
+      - DEV-000-cursor-factory-agent
+    paths:
+      - .github/workflows/cursor-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install Cursor CLI
+        run: |
+          set -euo pipefail
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/agent" --version
+
+      - name: Ask Cursor for one word
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          set -euo pipefail
+          agent --print --output-format text --model grok-4.7 --force \
+            "Reply with exactly the word pong and nothing else." \
+            | tee /tmp/cursor-out.txt
+          grep -q pong /tmp/cursor-out.txt
