@@ -10,8 +10,8 @@ export type NoteDraft = {
 };
 
 export function noteDraft(body: string): NoteDraft {
-  const length = body.length;
-  const blank = body.trim().length === 0;
+  const length = body.trim().length;
+  const blank = length === 0;
   const overLimit = length > MAX_NOTE_LENGTH;
 
   return {
