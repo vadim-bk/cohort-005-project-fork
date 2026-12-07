@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { RenderedComment } from "~/components/comment-thread";
 import { db } from "~/db";
@@ -415,16 +415,35 @@ export function getQuizWithQuestions(quizId: number) {
     .orderBy(quizQuestions.position)
     .all();
 
-  const questionsWithOptions = questions.map((question) => {
-    const options = db
-      .select()
-      .from(quizOptions)
-      .where(eq(quizOptions.questionId, question.id))
-      .all();
-    return { ...question, options };
-  });
+  if (questions.length === 0) {
+    return { ...quiz, questions: [] };
+  }
 
-  return { ...quiz, questions: questionsWithOptions };
+  const options = db
+    .select()
+    .from(quizOptions)
+    .where(
+      inArray(
+        quizOptions.questionId,
+        questions.map((question) => question.id)
+      )
+    )
+    .all();
+
+  const optionsByQuestion = new Map<number, typeof options>();
+  for (const option of options) {
+    const list = optionsByQuestion.get(option.questionId) ?? [];
+    list.push(option);
+    optionsByQuestion.set(option.questionId, list);
+  }
+
+  return {
+    ...quiz,
+    questions: questions.map((question) => ({
+      ...question,
+      options: optionsByQuestion.get(question.id) ?? [],
+    })),
+  };
 }
 
 export function getBestAttempt(userId: number, quizId: number) {
