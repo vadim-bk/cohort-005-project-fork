@@ -4,7 +4,7 @@ import * as path from "node:path";
 import * as sandcastle from "@ai-hero/sandcastle";
 import { noSandbox } from "@ai-hero/sandcastle/sandboxes/no-sandbox";
 import type { z } from "zod/v4";
-import { claudeAgent, required, writeJson } from "../shared/common";
+import { cursorAgent, required, writeJson } from "../shared/common";
 import { extractionPrompt } from "../shared/extraction-prompt";
 import { runWithExtraction } from "../shared/run-with-extraction";
 import { diffLines } from "./diff-lines";
@@ -20,7 +20,7 @@ const VERDICT = "/tmp/review-verdict.md";
 // and marks the PR ready.
 const result = await runWithExtraction({
   name: "review",
-  agent: claudeAgent(),
+  agent: cursorAgent(),
   sandbox: noSandbox(),
   logging: { type: "stdout" },
   promptFile: path.join(import.meta.dirname, "prompt.md"),
