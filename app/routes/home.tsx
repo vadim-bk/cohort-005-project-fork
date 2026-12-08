@@ -22,7 +22,6 @@ import { CourseImage } from "~/components/course-image";
 import { DevUI } from "~/components/dev-ui";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
-import { landingClass } from "~/modules/landing";
 import { eq, like, and, or, sql } from "drizzle-orm";
 import { db } from "~/db";
 import { courses, categories, users, modules, lessons } from "~/db/schema";
@@ -192,7 +191,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
-        <div className={landingClass("header")}>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link to="/" className="text-xl font-bold tracking-tight">
             Cadence
           </Link>
@@ -235,17 +234,17 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </div>
       </header>
 
-      <section className={landingClass("hero")}>
+      <section className="mx-auto max-w-6xl px-6 py-24 text-left">
         <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">
           Learn to code,
           <br />
           <span className="text-muted-foreground">at your own pace</span>
         </h1>
-        <p className={landingClass("heroLead")}>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
           Structured courses built by experienced instructors. Track your
           progress, take quizzes, and build real-world skills.
         </p>
-        <div className={landingClass("heroActions")}>
+        <div className="mt-10 flex items-center justify-start gap-4">
           <Button asChild size="lg">
             <Link to="/courses">
               Browse Courses
@@ -257,22 +256,22 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <section className="border-y border-border bg-muted/50 py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 sm:grid-cols-3">
-          <div className={landingClass("stat")}>
-            <div className={landingClass("statIcon")}>
+          <div className="text-left">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
               <BookOpen className="size-6 text-primary" />
             </div>
             <p className="text-2xl font-bold">{totalCourses}</p>
             <p className="text-sm text-muted-foreground">Available Courses</p>
           </div>
-          <div className={landingClass("stat")}>
-            <div className={landingClass("statIcon")}>
+          <div className="text-left">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
               <GraduationCap className="size-6 text-primary" />
             </div>
             <p className="text-2xl font-bold">{totalCategories}</p>
             <p className="text-sm text-muted-foreground">Categories</p>
           </div>
-          <div className={landingClass("stat")}>
-            <div className={landingClass("statIcon")}>
+          <div className="text-left">
+            <div className="mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10">
               <Users className="size-6 text-primary" />
             </div>
             <p className="text-2xl font-bold">Self-paced</p>
@@ -342,7 +341,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       )}
 
       <footer className="border-t border-border py-8">
-        <div className={landingClass("footer")}>Cadence</div>
+        <div className="mx-auto max-w-6xl px-6 text-left text-sm text-muted-foreground">
+          Cadence
+        </div>
       </footer>
 
       <DevUI
